@@ -38,6 +38,10 @@ def main(argv=None):
     compare.add_argument("--split-seed", type=int, default=2026)
     compare.add_argument("--folds", type=int, default=5)
     compare.add_argument("--output", required=True)
+    cohorts = commands.add_parser("cohorts", help="Evaluate fictional cohorts with Wilson intervals")
+    cohorts.add_argument("directory")
+    cohorts.add_argument("--split-seed", type=int, default=2026)
+    cohorts.add_argument("--output", required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "generate":
@@ -58,6 +62,9 @@ def main(argv=None):
         elif args.command == "compare":
             from explainmed.comparison import export_comparison
             result = export_comparison(args.directory, args.output, seed=args.split_seed, folds=args.folds)
+        elif args.command == "cohorts":
+            from explainmed.cohorts import export_cohorts
+            result = export_cohorts(args.directory, args.output, seed=args.split_seed)
         else:
             from explainmed.explanation import audit_explanation
             result = audit_explanation(args.directory, args.model, args.report)

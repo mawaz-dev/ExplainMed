@@ -134,3 +134,20 @@ are exported without claiming that the latter are confidence intervals.
 
 [Measured summary](docs/media/comparison-summary.json) ·
 [Methodology](docs/comparison.md).
+
+## Patch 06 — Cohort evaluation and uncertainty
+
+```sh
+python -m explainmed cohorts artifacts/train-data --output artifacts/cohorts
+```
+
+At the original fixed 0.5 threshold, evaluate fictional cohorts alpha
+and beta on the reconstructed held-out partition. Rate estimates have
+95% Wilson intervals; small groups and small denominators are explicitly
+suppressed rather than misleadingly reported as zero. Counts are retained
+for audit. Artificial cohorts are not demographic or protected groups.
+
+![Measured fictional cohort rates and intervals](docs/media/cohorts.png)
+
+[Measured cohort report](docs/media/cohorts.json) ·
+[Methodology and limitations](docs/cohorts.md).
