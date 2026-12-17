@@ -1,4 +1,4 @@
-# Portfolio progress — 04/20 ExplainMed
+# Development progress — ExplainMed
 
 - Patch 01: seeded artificial data generator, validated CSV contract,
   cohort summaries, canonical export, SHA-256 provenance and reproduction,
