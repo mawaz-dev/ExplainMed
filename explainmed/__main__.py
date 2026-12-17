@@ -33,6 +33,11 @@ def main(argv=None):
     cal.add_argument("directory")
     cal.add_argument("--split-seed", type=int, default=2026)
     cal.add_argument("--output", required=True)
+    compare = commands.add_parser("compare", help="Compare fixed algorithms with training-only cross-validation")
+    compare.add_argument("directory")
+    compare.add_argument("--split-seed", type=int, default=2026)
+    compare.add_argument("--folds", type=int, default=5)
+    compare.add_argument("--output", required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "generate":
@@ -50,6 +55,9 @@ def main(argv=None):
         elif args.command == "calibrate":
             from explainmed.calibration import export_calibration
             result = export_calibration(args.directory, args.output, seed=args.split_seed)
+        elif args.command == "compare":
+            from explainmed.comparison import export_comparison
+            result = export_comparison(args.directory, args.output, seed=args.split_seed, folds=args.folds)
         else:
             from explainmed.explanation import audit_explanation
             result = audit_explanation(args.directory, args.model, args.report)
