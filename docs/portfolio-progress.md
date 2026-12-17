@@ -5,7 +5,8 @@
   synthetic sample, CLI and tests.
 - Patch 02: stratified train/test split, training-only scaling, logistic regression, prevalence baseline, portable coefficient JSON, held-out metrics and actual comparison plot.
 - Patch 03: exact additive held-out logit decomposition, shared split reconstruction, model fingerprint, independent audit, tested contribution plot and real generated explanation animation.
-- Next: threshold and calibration analysis.
+- Patch 04: fixed-threshold trade-offs, reliability bins, Brier loss, weighted calibration error and reproducible plots.
+- Next: stratified cross-validation and comparative algorithms.
 
 No patient data or clinical use. The fictional review flag is a
 stochastic research label, not a diagnosis.

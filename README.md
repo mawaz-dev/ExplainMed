@@ -102,3 +102,18 @@ The audit regenerates the explanation from the model and exact dataset.
 The animation is an export of the running explanation renderer,
 not a recording of a clinical application. Contributions describe
 model arithmetic, not causal effects or medical recommendations.
+
+## Patch 04 — Threshold and calibration analysis
+
+```sh
+python -m explainmed calibrate artifacts/train-data --output artifacts/calibration
+```
+
+The verified dataset is split and baseline refitted identically. Nine
+predeclared thresholds and ten reliability bins describe the held-out
+scores without selecting a threshold using test labels. Empty bins and
+undefined ratios are represented as JSON null.
+
+![Reliability and threshold curves from the seeded experiment](docs/media/calibration.png)
+
+[Measured report](docs/media/calibration.json) · [Methodology](docs/calibration.md).

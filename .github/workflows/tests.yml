@@ -38,3 +38,9 @@ jobs:
           name: explainmed-explanation
           path: artifacts/explanation/
           if-no-files-found: error
+      - run: python -m explainmed calibrate artifacts/dataset --output artifacts/calibration
+      - uses: actions/upload-artifact@v4
+        with:
+          name: explainmed-calibration
+          path: artifacts/calibration/
+          if-no-files-found: error
