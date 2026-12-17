@@ -117,3 +117,20 @@ undefined ratios are represented as JSON null.
 ![Reliability and threshold curves from the seeded experiment](docs/media/calibration.png)
 
 [Measured report](docs/media/calibration.json) · [Methodology](docs/calibration.md).
+
+## Patch 05 — Comparative cross-validation
+
+```sh
+python -m explainmed compare artifacts/train-data --folds 5 --output artifacts/comparison
+```
+
+The original held-out quarter is excluded. Identical stratified folds
+compare prevalence, linear and quadratic logistic regression, and
+random forest. Each estimator is fitted anew inside the fold; pooled
+out-of-fold metrics and fold-level means and sample standard deviations
+are exported without claiming that the latter are confidence intervals.
+
+![Measured training-only comparison](docs/media/comparison.png)
+
+[Measured summary](docs/media/comparison-summary.json) ·
+[Methodology](docs/comparison.md).

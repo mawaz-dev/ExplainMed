@@ -44,3 +44,9 @@ jobs:
           name: explainmed-calibration
           path: artifacts/calibration/
           if-no-files-found: error
+      - run: python -m explainmed compare artifacts/dataset --folds 5 --output artifacts/comparison
+      - uses: actions/upload-artifact@v4
+        with:
+          name: explainmed-comparison
+          path: artifacts/comparison/
+          if-no-files-found: error
