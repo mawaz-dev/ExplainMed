@@ -29,6 +29,10 @@ def main(argv=None):
     audit.add_argument("directory")
     audit.add_argument("model")
     audit.add_argument("report")
+    cal = commands.add_parser("calibrate", help="Audit fixed thresholds and calibration")
+    cal.add_argument("directory")
+    cal.add_argument("--split-seed", type=int, default=2026)
+    cal.add_argument("--output", required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "generate":
@@ -43,6 +47,9 @@ def main(argv=None):
         elif args.command == "explain":
             from explainmed.explanation import export_explanation
             result = export_explanation(args.directory, args.model, args.record_id, args.output)
+        elif args.command == "calibrate":
+            from explainmed.calibration import export_calibration
+            result = export_calibration(args.directory, args.output, seed=args.split_seed)
         else:
             from explainmed.explanation import audit_explanation
             result = audit_explanation(args.directory, args.model, args.report)
