@@ -42,6 +42,11 @@ def main(argv=None):
     cohorts.add_argument("directory")
     cohorts.add_argument("--split-seed", type=int, default=2026)
     cohorts.add_argument("--output", required=True)
+    shift = commands.add_parser("shift", help="Run controlled synthetic measurement stress tests")
+    shift.add_argument("directory")
+    shift.add_argument("--split-seed", type=int, default=2026)
+    shift.add_argument("--noise-seed", type=int, default=123)
+    shift.add_argument("--output", required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "generate":
@@ -65,6 +70,9 @@ def main(argv=None):
         elif args.command == "cohorts":
             from explainmed.cohorts import export_cohorts
             result = export_cohorts(args.directory, args.output, seed=args.split_seed)
+        elif args.command == "shift":
+            from explainmed.shift import export_shift
+            result = export_shift(args.directory, args.output, seed=args.split_seed, noise_seed=args.noise_seed)
         else:
             from explainmed.explanation import audit_explanation
             result = audit_explanation(args.directory, args.model, args.report)
