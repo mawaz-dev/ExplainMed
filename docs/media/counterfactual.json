@@ -1,0 +1,80 @@
+{
+  "candidate": {
+    "coordinate_deltas": {
+      "a": 1.1696942101023644,
+      "b": -0.777508861902034,
+      "c_residual": 0.42134736115127003,
+      "history": 0.6017680584743571
+    },
+    "coordinate_distance": 1.5850435231981255,
+    "coordinates": {
+      "a": -0.7288007898976356,
+      "b": -1.879409861902034,
+      "c_residual": -0.32065513884872987,
+      "history": -0.30045694152564295
+    },
+    "feature_deltas": {
+      "history_index": 0.6017680584743571,
+      "signal_a": 1.1696942101023644,
+      "signal_b": -0.777508861902034,
+      "signal_c": 1.0061944662024522
+    },
+    "features": {
+      "history_index": -0.30045694152564295,
+      "signal_a": -0.7288007898976356,
+      "signal_b": -1.879409861902034,
+      "signal_c": -0.6850555337975477
+    },
+    "predicted_flag": 1,
+    "score": 0.5500000000000003
+  },
+  "coordinate_bounds": {
+    "a": [
+      -2.0,
+      2.0
+    ],
+    "b": [
+      -2.0,
+      2.0
+    ],
+    "c_residual": [
+      -1.000001,
+      1.000001
+    ],
+    "history": [
+      -1.0,
+      1.0
+    ]
+  },
+  "dataset_sha256": "03ad4a318088c3c4949f7037d4471e3de8fa633c55cd0458250d6ee6bad5df85",
+  "direction": "at_least",
+  "feasibility_limit_score": 0.9964586395965268,
+  "mutable_coordinates": [
+    "a",
+    "b",
+    "c_residual",
+    "history"
+  ],
+  "objective": "minimum Euclidean distance in independent generator coordinates",
+  "original_coordinates": {
+    "a": -1.898495,
+    "b": -1.101901,
+    "c_residual": -0.7420024999999999,
+    "history": -0.902225
+  },
+  "original_features": {
+    "history_index": -0.902225,
+    "signal_a": -1.898495,
+    "signal_b": -1.101901,
+    "signal_c": -1.69125
+  },
+  "original_score": 0.05985521312219758,
+  "partition": "held_out",
+  "record_id": "SYN-000010",
+  "schema_version": 1,
+  "split_seed": 2026,
+  "status": "found",
+  "synthetic_only": true,
+  "target_flag": 1,
+  "target_score": 0.55
+}
