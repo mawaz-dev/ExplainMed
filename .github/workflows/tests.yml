@@ -1,0 +1,26 @@
+name: ExplainMed tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+      - run: python -m explainmed verify data/example
+      - run: python -m explainmed generate --seed 2026 --rows 1000 --output artifacts/dataset
+      - run: python -m explainmed inspect artifacts/dataset/records.csv
+      - run: python -m explainmed verify artifacts/dataset
+      - uses: actions/upload-artifact@v4
+        with:
+          name: explainmed-synthetic-data
+          path: artifacts/dataset/
+          if-no-files-found: error

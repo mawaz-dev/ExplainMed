@@ -1,0 +1,30 @@
+{
+  "features": [
+    "signal_a",
+    "signal_b",
+    "signal_c",
+    "history_index"
+  ],
+  "schema_version": 1,
+  "seed": 42,
+  "sha256": "7cd7cbd8fc1766243b4ac89e3c58c3fe99b06c089a6ea5f6e58369ae00187c26",
+  "summary": {
+    "cohorts": {
+      "alpha": {
+        "flag_rate": 0.508475,
+        "flags": 30,
+        "rows": 59
+      },
+      "beta": {
+        "flag_rate": 0.508197,
+        "flags": 31,
+        "rows": 61
+      }
+    },
+    "flag_rate": 0.508333,
+    "flags": 61,
+    "rows": 120
+  },
+  "synthetic_only": true,
+  "target": "review_flag"
+}
