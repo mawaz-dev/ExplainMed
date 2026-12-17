@@ -31,3 +31,13 @@ from exported coefficients. An always-constant prevalence comparator
 uses training target frequency; both models are measured on the same
 unseen test rows. The exporter writes the portable coefficient model,
 test predictions, metrics and an actual comparison plot.
+
+## Exact explanation pipeline
+
+The explainer verifies seed provenance and loads only strict numeric
+model JSON. It uses the shared split function to select a held-out
+record; then it computes reference logit and signed per-feature terms,
+checks the sum and sigmoid against the portable scorer, and exports
+JSON, CSV, a final plot and a five-frame animated progression. The
+audit independently reconstructs the result from the source dataset
+and model instead of trusting stored contributions.

@@ -1,0 +1,69 @@
+{
+  "cohort": "beta",
+  "dataset_sha256": "03ad4a318088c3c4949f7037d4471e3de8fa633c55cd0458250d6ee6bad5df85",
+  "decision_threshold": 0.5,
+  "logit_absolute_error": 4.440892098500626e-16,
+  "method": "exact_linear_logit_decomposition",
+  "model_logit": -2.7541053606577663,
+  "model_score": 0.05985521312219758,
+  "model_sha256": "93709680605f30a535c3ce6fb3902c0f1b933f6a5995d50302f037f96298af4d",
+  "partition": "held_out",
+  "predicted_flag": 0,
+  "reconstructed_logit": -2.754105360657767,
+  "reconstructed_score": 0.059855213122197555,
+  "record_id": "SYN-000010",
+  "reference": "training_mean_feature_profile",
+  "reference_logit": -0.2273218695278019,
+  "reference_score": 0.44341300186303967,
+  "review_flag": 0,
+  "schema_version": 1,
+  "score_absolute_error": 2.7755575615628914e-17,
+  "split_seed": 2026,
+  "synthetic_only": true,
+  "terms": [
+    {
+      "coefficient": 1.3004414563870497,
+      "feature": "signal_a",
+      "logit_contribution": -2.090779147738817,
+      "running_logit": -2.318101017266619,
+      "running_score": 0.08963489653216003,
+      "standardized_value": -1.607745690872946,
+      "training_mean": -0.04480089600000001,
+      "training_scale": 1.1529771869539351,
+      "value": -1.898495
+    },
+    {
+      "coefficient": -1.0651642026862802,
+      "feature": "signal_b",
+      "logit_contribution": 1.0009541897956116,
+      "running_logit": -1.3171468274710074,
+      "running_score": 0.2112933786981865,
+      "standardized_value": -0.9397182023872612,
+      "training_mean": -0.007272713333333331,
+      "training_scale": 1.1648473807210202,
+      "value": -1.101901
+    },
+    {
+      "coefficient": 0.4033346127390212,
+      "feature": "signal_c",
+      "logit_contribution": -0.8149857422988307,
+      "running_logit": -2.1321325697698383,
+      "running_score": 0.10601270959399198,
+      "standardized_value": -2.0206193977856532,
+      "training_mean": -0.04662250933333329,
+      "training_scale": 0.8139224499522143,
+      "value": -1.69125
+    },
+    {
+      "coefficient": 0.4024827474330414,
+      "feature": "history_index",
+      "logit_contribution": -0.6219727908879283,
+      "running_logit": -2.754105360657767,
+      "running_score": 0.059855213122197555,
+      "standardized_value": -1.5453402533518588,
+      "training_mean": -0.023404726666666646,
+      "training_scale": 0.568690468928874,
+      "value": -0.902225
+    }
+  ]
+}

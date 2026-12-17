@@ -76,3 +76,29 @@ It exports portable model JSON, metrics and held-out predictions.
 
 The example achieved 76.4% held-out classification accuracy and 0.863
 ROC AUC for the **fictional** flag in this seeded experiment only.
+
+## Patch 03 — Exact local model explanations
+
+After generating the seed-2026 dataset and training in Patch 02:
+
+```sh
+python -m explainmed explain artifacts/train-data artifacts/baseline/model.json --record-id SYN-000010 --output artifacts/explanation
+python -m explainmed audit-explanation artifacts/train-data artifacts/baseline/model.json artifacts/explanation/explanation.json
+```
+
+The explainer reconstructs the held-out partition, verifies model and
+dataset provenance, and decomposes the predicted logit into signed
+feature contributions relative to the training-mean profile. It
+checks that the sum reconstructs the full portable model's score.
+The audit regenerates the explanation from the model and exact dataset.
+
+![Actual explanation of a fictional held-out record, showing signed log-odds contributions and reconstructed score](docs/media/local-explanation.png)
+
+[Animated explanation of the actual model calculation (MP4)](docs/media/local-explanation.mp4) ·
+[Explanation JSON](docs/media/local-explanation.json) ·
+[Contribution CSV](docs/media/local-contributions.csv) ·
+[Explanation mathematics and reproduction guide](docs/explanation.md).
+
+The animation is an export of the running explanation renderer,
+not a recording of a clinical application. Contributions describe
+model arithmetic, not causal effects or medical recommendations.

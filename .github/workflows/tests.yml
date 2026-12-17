@@ -30,3 +30,11 @@ jobs:
           name: explainmed-baseline
           path: artifacts/baseline/
           if-no-files-found: error
+      - run: python -m explainmed explain artifacts/dataset artifacts/baseline/model.json --record-id SYN-000010 --output artifacts/explanation
+      - run: python -m explainmed audit-explanation artifacts/dataset artifacts/baseline/model.json artifacts/explanation/explanation.json
+      - run: python -m explainmed audit-explanation artifacts/dataset docs/media/baseline-model.json docs/media/local-explanation.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: explainmed-explanation
+          path: artifacts/explanation/
+          if-no-files-found: error
