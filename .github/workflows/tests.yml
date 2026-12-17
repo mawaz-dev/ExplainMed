@@ -62,3 +62,9 @@ jobs:
           name: explainmed-shift
           path: artifacts/shift/
           if-no-files-found: error
+      - run: python -m explainmed counterfactual artifacts/dataset --record-id SYN-000010 --output artifacts/counterfactual
+      - uses: actions/upload-artifact@v4
+        with:
+          name: explainmed-counterfactual
+          path: artifacts/counterfactual/
+          if-no-files-found: error

@@ -9,7 +9,8 @@
 - Patch 05: paired stratified cross-validation on training only, four fixed estimators, out-of-fold predictions and performance comparison.
 - Patch 06: held-out artificial cohort evaluation, Wilson rate intervals, sample-size suppression, partition reconciliation and interval plots.
 - Patch 07: controlled paired measurement perturbations, frozen baseline, per-scenario metrics, score changes and flip rates.
-- Next: constrained synthetic counterfactual exploration.
+- Patch 08: closest feasible synthetic model witness in independent generator coordinates, immutable-coordinate constraints, infeasibility reporting, and score/delta visualization.
+- Next: reproducible experiment artifact registry.
 
 No patient data or clinical use. The fictional review flag is a
 stochastic research label, not a diagnosis.

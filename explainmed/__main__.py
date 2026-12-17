@@ -47,6 +47,13 @@ def main(argv=None):
     shift.add_argument("--split-seed", type=int, default=2026)
     shift.add_argument("--noise-seed", type=int, default=123)
     shift.add_argument("--output", required=True)
+    cf = commands.add_parser("counterfactual", help="Find a constrained fictional model witness")
+    cf.add_argument("directory")
+    cf.add_argument("--split-seed", type=int, default=2026)
+    cf.add_argument("--record-id", required=True)
+    cf.add_argument("--target-flag", type=int, choices=(0,1))
+    cf.add_argument("--mutable", action="append", choices=("a","b","c_residual","history"))
+    cf.add_argument("--output", required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "generate":
@@ -73,6 +80,9 @@ def main(argv=None):
         elif args.command == "shift":
             from explainmed.shift import export_shift
             result = export_shift(args.directory, args.output, seed=args.split_seed, noise_seed=args.noise_seed)
+        elif args.command == "counterfactual":
+            from explainmed.counterfactual import export_counterfactual, COORDINATES
+            result = export_counterfactual(args.directory, args.record_id, args.output, seed=args.split_seed, target_flag=args.target_flag, mutable=args.mutable or COORDINATES)
         else:
             from explainmed.explanation import audit_explanation
             result = audit_explanation(args.directory, args.model, args.report)

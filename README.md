@@ -166,3 +166,19 @@ The unchanged scenario must exactly reproduce the original baseline.
 ![Actual paired measurement stress test](docs/media/shift.png)
 
 [Measured report](docs/media/shift.json) · [Methodology](docs/shift.md).
+
+## Patch 08 — Constrained synthetic counterfactuals
+
+```sh
+python -m explainmed counterfactual artifacts/train-data --record-id SYN-000010 --output artifacts/counterfactual
+```
+
+Find the nearest feasible generator-coordinate vector that meets a fixed
+opposite-flag score margin (0.45 or 0.55). The four independent generator
+coordinates have bounded ranges; the dependent signal_c remains coupled
+to signal_a. Use repeated `--mutable` flags to restrict which generator
+coordinates can move; infeasible requests report no witness.
+
+![Actual fictional model witness and coordinate changes](docs/media/counterfactual.png)
+
+[Measured witness](docs/media/counterfactual.json) · [Mathematical method](docs/counterfactual.md).
