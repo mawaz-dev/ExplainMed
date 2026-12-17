@@ -50,3 +50,29 @@ are probabilistic outputs of a known simulated equation, not clinical
 labels. Never interpret values as patient-specific risks, diagnoses
 or recommended actions. Future models will be evaluated exclusively
 on this synthetic setting and cannot establish medical performance.
+
+## Patch 02 — Leakage-safe baseline classifier
+
+Install the updated pinned requirements, then run on a fresh output path:
+
+```sh
+python -m pip install -r requirements-dev.txt
+python -m explainmed generate --seed 2026 --rows 1000 --output artifacts/train-data
+python -m explainmed train artifacts/train-data --split-seed 2026 --output artifacts/baseline
+```
+
+The CLI verifies the dataset's synthetic provenance, creates a
+stratified 75/25 train/test split, trains a standardized logistic
+regression model using training rows only, and compares against a
+constant training-prevalence baseline on the same held-out records.
+It exports portable model JSON, metrics and held-out predictions.
+
+![Actual measured comparison of logistic regression and prevalence baseline on the synthetic test split](docs/media/baseline-evaluation.png)
+
+[Evaluation report](docs/media/baseline-evaluation.json) ·
+[Held-out predictions](docs/media/baseline-predictions.csv) ·
+[Portable coefficient model](docs/media/baseline-model.json) ·
+[Training methodology](docs/baseline.md).
+
+The example achieved 76.4% held-out classification accuracy and 0.863
+ROC AUC for the **fictional** flag in this seeded experiment only.

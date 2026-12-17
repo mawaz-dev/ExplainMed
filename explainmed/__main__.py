@@ -16,14 +16,21 @@ def main(argv=None):
     inspect.add_argument("csv")
     verify = commands.add_parser("verify", help="Reproduce and verify dataset provenance")
     verify.add_argument("directory")
+    train = commands.add_parser("train", help="Train and evaluate a synthetic baseline")
+    train.add_argument("directory")
+    train.add_argument("--split-seed", type=int, default=2026)
+    train.add_argument("--output", required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "generate":
             result = export_dataset(args.output, seed=args.seed, rows=args.rows)
         elif args.command == "inspect":
             result = summarize(read_records(args.csv))
-        else:
+        elif args.command == "verify":
             result = verify_dataset(args.directory)
+        else:
+            from explainmed.model import export_baseline
+            result = export_baseline(args.directory, args.output, seed=args.split_seed)
         print(json.dumps(result, indent=2, sort_keys=True))
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
