@@ -108,21 +108,27 @@ def classification_metrics(labels, probabilities) -> dict:
                           "tp": int(((y == 1) & (predicted == 1)).sum())}}
 
 
-def fit_baseline(records: list[Record], dataset_sha256: str, *, seed=2026):
-    """Hold out one stratified set; fit scaling and classifier on training only."""
+def split_indices(records: list[Record], seed: int):
+    """Shared deterministic split contract for training and explanation auditing."""
     if type(seed) is not int or not 0 <= seed < 2**32:
         raise ValueError("Split seed must be an unsigned 32-bit integer")
     if len(records) < 80 or len({r.record_id for r in records}) != len(records):
         raise ValueError("Need at least 80 unique records")
-    if not re.fullmatch(r"[0-9a-f]{64}", dataset_sha256):
-        raise ValueError("Invalid dataset fingerprint")
-    X = np.array([r.features() for r in records], dtype=np.float64)
     y = np.array([r.review_flag for r in records], dtype=int)
     if min(int((y == 0).sum()), int((y == 1).sum())) < 8:
         raise ValueError("Need at least eight records per target class")
     train, test = train_test_split(np.arange(len(records)), test_size=0.25,
                                    random_state=seed, stratify=y)
-    train, test = np.sort(train), np.sort(test)
+    return np.sort(train), np.sort(test)
+
+
+def fit_baseline(records: list[Record], dataset_sha256: str, *, seed=2026):
+    """Hold out one stratified set; fit scaling and classifier on training only."""
+    if not re.fullmatch(r"[0-9a-f]{64}", dataset_sha256):
+        raise ValueError("Invalid dataset fingerprint")
+    train, test = split_indices(records, seed)
+    X = np.array([r.features() for r in records], dtype=np.float64)
+    y = np.array([r.review_flag for r in records], dtype=int)
     scaler = StandardScaler().fit(X[train])
     classifier = LogisticRegression(solver="lbfgs", max_iter=1000, random_state=seed)
     classifier.fit(scaler.transform(X[train]), y[train])

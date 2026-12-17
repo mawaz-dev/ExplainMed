@@ -20,6 +20,15 @@ def main(argv=None):
     train.add_argument("directory")
     train.add_argument("--split-seed", type=int, default=2026)
     train.add_argument("--output", required=True)
+    explain = commands.add_parser("explain", help="Explain a held-out fictional record")
+    explain.add_argument("directory")
+    explain.add_argument("model")
+    explain.add_argument("--record-id", required=True)
+    explain.add_argument("--output", required=True)
+    audit = commands.add_parser("audit-explanation", help="Recompute and verify an explanation")
+    audit.add_argument("directory")
+    audit.add_argument("model")
+    audit.add_argument("report")
     args = parser.parse_args(argv)
     try:
         if args.command == "generate":
@@ -28,9 +37,15 @@ def main(argv=None):
             result = summarize(read_records(args.csv))
         elif args.command == "verify":
             result = verify_dataset(args.directory)
-        else:
+        elif args.command == "train":
             from explainmed.model import export_baseline
             result = export_baseline(args.directory, args.output, seed=args.split_seed)
+        elif args.command == "explain":
+            from explainmed.explanation import export_explanation
+            result = export_explanation(args.directory, args.model, args.record_id, args.output)
+        else:
+            from explainmed.explanation import audit_explanation
+            result = audit_explanation(args.directory, args.model, args.report)
         print(json.dumps(result, indent=2, sort_keys=True))
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
