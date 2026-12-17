@@ -1,0 +1,119 @@
+{
+  "artifacts": {
+    "baseline/evaluation.json": {
+      "bytes": 19018,
+      "sha256": "4f0e01ee6ce11828378ba45b1bd58accf68a061626ad3e600aea9ff6a3b5d205"
+    },
+    "baseline/evaluation.png": {
+      "bytes": 30180,
+      "sha256": "22fffc4eebc42c2bedd3be7f80464d0d9349a8ba2ca0fe02a182554ea6ae087d"
+    },
+    "baseline/model.json": {
+      "bytes": 693,
+      "sha256": "93709680605f30a535c3ce6fb3902c0f1b933f6a5995d50302f037f96298af4d"
+    },
+    "baseline/predictions.csv": {
+      "bytes": 10012,
+      "sha256": "bcca6c8f5764396d035f31991c08c50c98a2fd5a63881c8a66258eea3b5e35c2"
+    },
+    "calibration/calibration.json": {
+      "bytes": 10895,
+      "sha256": "8e31d7ba329b75a4ae3d34bd588477daab8ab556802becb5c3e45d7771434d3a"
+    },
+    "calibration/calibration.png": {
+      "bytes": 30310,
+      "sha256": "672d12f80932265d9ad71e24f64071bc4e264fb0ea754228a3bc0b7d1e2b6438"
+    },
+    "cohorts/cohorts.json": {
+      "bytes": 9945,
+      "sha256": "5d3dd403c63514f10ae65c3aa1a76cbc7f41ce0eeb7ec5a5baf6598be3fd3cb5"
+    },
+    "cohorts/cohorts.png": {
+      "bytes": 29691,
+      "sha256": "b4768fe0dbee330762aaef14fbaf1868d3651c0babb417914152140740a91b8a"
+    },
+    "comparison/comparison.json": {
+      "bytes": 115156,
+      "sha256": "e419ffbdd2163be20671bf7962ae91b0f54caa3779b6064513f6139fc44d3715"
+    },
+    "comparison/comparison.png": {
+      "bytes": 31823,
+      "sha256": "0ee760153079ce437ab687cbe1f35cb96878c23cfa7c0391d555f17067f57b68"
+    },
+    "comparison/oof-predictions.csv": {
+      "bytes": 63730,
+      "sha256": "fe9426986901f841657283d07f14931f33ca711b9a372e94cbf2b784ac71d90a"
+    },
+    "counterfactual/counterfactual.json": {
+      "bytes": 1898,
+      "sha256": "c9e41bd0f12718175bd954e23ee24005d4fc4496f270e0e8b5e7b5ee936e139a"
+    },
+    "counterfactual/counterfactual.png": {
+      "bytes": 33262,
+      "sha256": "bc7cca16b069ae5443d9bf585f3d42e6326553dc0ac309f1304f3cc22098cbe5"
+    },
+    "dataset/dataset.json": {
+      "bytes": 563,
+      "sha256": "6321640c8cb51b3a0d1ec6dc7acd2d4f00519bff2f88ee14604d380d42dd581a"
+    },
+    "dataset/records.csv": {
+      "bytes": 56677,
+      "sha256": "03ad4a318088c3c4949f7037d4471e3de8fa633c55cd0458250d6ee6bad5df85"
+    },
+    "explanation/contributions.csv": {
+      "bytes": 754,
+      "sha256": "aa8749207b2cdcd74d5b225648b3c733a926610b3870eb73167398bca26a1a69"
+    },
+    "explanation/explanation.gif": {
+      "bytes": 133561,
+      "sha256": "257e2121c0515c6548efa3426a73a3ce6235e545f9efa800f796c6190b3dec7b"
+    },
+    "explanation/explanation.json": {
+      "bytes": 2393,
+      "sha256": "572c2d9cecf4ee9143d542fcc438a7bf9ec34a7e322fcd044af7bb2f6cb0af3c"
+    },
+    "explanation/explanation.png": {
+      "bytes": 41719,
+      "sha256": "e6dd4c5f6d04a74544c944c737522b200af58f07a69869169753670c231e2892"
+    },
+    "shift/paired-scores.csv": {
+      "bytes": 81595,
+      "sha256": "75822a2f7dc40a582ed39230f8311eafab2a3426ef894767557fb64cc745aa0a"
+    },
+    "shift/shift.json": {
+      "bytes": 12961,
+      "sha256": "c77a07de1c9a326dbdcc647804fe452339eea1b9ed1eedc7760b06aaf9399dc5"
+    },
+    "shift/shift.png": {
+      "bytes": 32118,
+      "sha256": "46d53ef37c7a54ba6bffd3f7256ea2a30dcb802d72748e53c04979ea7b946db5"
+    }
+  },
+  "run_id": "run-ed89a85837a65b1550f4162891ec05e2325de06f1343d2140b1282674924b7a8",
+  "schema_version": 1,
+  "spec": {
+    "dataset_seed": 2026,
+    "dataset_sha256": "03ad4a318088c3c4949f7037d4471e3de8fa633c55cd0458250d6ee6bad5df85",
+    "folds": 5,
+    "noise_seed": 123,
+    "record_id": "SYN-000010",
+    "rows": 1000,
+    "runtime": {
+      "machine": "x86_64",
+      "packages": {
+        "Pillow": "13.0.0",
+        "joblib": "1.5.3",
+        "numpy": "2.3.5",
+        "scikit-learn": "1.8.0",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0"
+      },
+      "python": "3.12.16",
+      "source_sha256": "b1dc12cf07dc8105d6b39b1e3e41d40df282d0312924e05e08be5a09f01728e7",
+      "system": "Linux"
+    },
+    "schema_version": 1,
+    "split_seed": 2026,
+    "synthetic_only": true
+  }
+}

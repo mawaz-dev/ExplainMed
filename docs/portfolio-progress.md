@@ -10,7 +10,8 @@
 - Patch 06: held-out artificial cohort evaluation, Wilson rate intervals, sample-size suppression, partition reconciliation and interval plots.
 - Patch 07: controlled paired measurement perturbations, frozen baseline, per-scenario metrics, score changes and flip rates.
 - Patch 08: closest feasible synthetic model witness in independent generator coordinates, immutable-coordinate constraints, infeasibility reporting, and score/delta visualization.
-- Next: reproducible experiment artifact registry.
+- Patch 09: content-addressed registry of 22 synthetic experiment files, SHA-256 artifact inventory, staged publication, provenance and exact structured-data replay.
+- Next: local interactive research interface.
 
 No patient data or clinical use. The fictional review flag is a
 stochastic research label, not a diagnosis.
