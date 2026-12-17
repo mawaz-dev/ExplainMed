@@ -1,6 +1,6 @@
 # ExplainMed
 
-**Project 04/20** — Explainable machine learning FYP portfolio research.
+Explainable machine learning FYP portfolio research.
 ExplainMed investigates an artificial review flag on fictional
 clinical-workflow signals. It is a software and ML research exercise,
 not a disease classifier or clinical decision system. No patient data,
