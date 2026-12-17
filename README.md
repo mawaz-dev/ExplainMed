@@ -151,3 +151,18 @@ for audit. Artificial cohorts are not demographic or protected groups.
 
 [Measured cohort report](docs/media/cohorts.json) ·
 [Methodology and limitations](docs/cohorts.md).
+
+## Patch 07 — Controlled measurement-shift experiments
+
+```sh
+python -m explainmed shift artifacts/train-data --output artifacts/shift
+```
+
+Five paired scenarios (including unchanged) stress the same frozen model
+on its held-out fictional records. Original labels are held fixed; each
+scenario reports performance, metric deltas, score changes and flag flips.
+The unchanged scenario must exactly reproduce the original baseline.
+
+![Actual paired measurement stress test](docs/media/shift.png)
+
+[Measured report](docs/media/shift.json) · [Methodology](docs/shift.md).

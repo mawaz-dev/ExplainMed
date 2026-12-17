@@ -56,3 +56,9 @@ jobs:
           name: explainmed-cohorts
           path: artifacts/cohorts/
           if-no-files-found: error
+      - run: python -m explainmed shift artifacts/dataset --output artifacts/shift
+      - uses: actions/upload-artifact@v4
+        with:
+          name: explainmed-shift
+          path: artifacts/shift/
+          if-no-files-found: error
