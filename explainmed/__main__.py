@@ -54,6 +54,16 @@ def main(argv=None):
     cf.add_argument("--target-flag", type=int, choices=(0,1))
     cf.add_argument("--mutable", action="append", choices=("a","b","c_residual","history"))
     cf.add_argument("--output", required=True)
+    reg = commands.add_parser("register", help="Publish a reproducible local experiment bundle")
+    reg.add_argument("directory")
+    reg.add_argument("--registry", required=True)
+    reg.add_argument("--split-seed", type=int, default=2026)
+    reg.add_argument("--noise-seed", type=int, default=123)
+    reg.add_argument("--folds", type=int, default=5)
+    reg.add_argument("--record-id")
+    vr = commands.add_parser("verify-run", help="Verify a registered experiment and optionally replay it")
+    vr.add_argument("directory")
+    vr.add_argument("--replay", action="store_true")
     args = parser.parse_args(argv)
     try:
         if args.command == "generate":
@@ -83,6 +93,12 @@ def main(argv=None):
         elif args.command == "counterfactual":
             from explainmed.counterfactual import export_counterfactual, COORDINATES
             result = export_counterfactual(args.directory, args.record_id, args.output, seed=args.split_seed, target_flag=args.target_flag, mutable=args.mutable or COORDINATES)
+        elif args.command == "register":
+            from explainmed.registry import register_experiment
+            result = register_experiment(args.directory, args.registry, seed=args.split_seed, noise_seed=args.noise_seed, folds=args.folds, record_id=args.record_id)
+        elif args.command == "verify-run":
+            from explainmed.registry import verify_run
+            result = verify_run(args.directory, replay=args.replay)
         else:
             from explainmed.explanation import audit_explanation
             result = audit_explanation(args.directory, args.model, args.report)

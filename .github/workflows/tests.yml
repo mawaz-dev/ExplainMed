@@ -68,3 +68,10 @@ jobs:
           name: explainmed-counterfactual
           path: artifacts/counterfactual/
           if-no-files-found: error
+      - run: python -m explainmed register artifacts/dataset --registry artifacts/registry --record-id SYN-000010 > artifacts/registered.json
+      - run: python -m explainmed verify-run "$(python -c 'import json; print(json.load(open("artifacts/registered.json"))["directory"])')" --replay
+      - uses: actions/upload-artifact@v4
+        with:
+          name: explainmed-registry
+          path: artifacts/registry/
+          if-no-files-found: error

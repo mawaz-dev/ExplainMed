@@ -182,3 +182,20 @@ coordinates can move; infeasible requests report no witness.
 ![Actual fictional model witness and coordinate changes](docs/media/counterfactual.png)
 
 [Measured witness](docs/media/counterfactual.json) · [Mathematical method](docs/counterfactual.md).
+
+## Patch 09 — Reproducible experiment registry
+
+```sh
+python -m explainmed register artifacts/train-data --registry artifacts/registry --record-id SYN-000010
+python -m explainmed verify-run artifacts/registry/run-<run-id> --replay
+```
+
+Substitute the printed run directory for the second command. Each run
+contains the verified synthetic data, portable baseline, explanation,
+calibration, comparison, cohort, shift and counterfactual artifacts.
+A SHA-256 content-addressed configuration names the run; its manifest
+records hashes and sizes for every file. Verification checks provenance,
+file integrity and explanation fidelity; replay checks all structured
+outputs byte-for-byte under a matching source and runtime fingerprint.
+
+[Example manifest](docs/media/registry-manifest.json) · [Registry guide](docs/registry.md).
