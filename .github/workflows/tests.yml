@@ -50,3 +50,9 @@ jobs:
           name: explainmed-comparison
           path: artifacts/comparison/
           if-no-files-found: error
+      - run: python -m explainmed cohorts artifacts/dataset --output artifacts/cohorts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: explainmed-cohorts
+          path: artifacts/cohorts/
+          if-no-files-found: error
