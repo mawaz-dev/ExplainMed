@@ -24,3 +24,9 @@ jobs:
           name: explainmed-synthetic-data
           path: artifacts/dataset/
           if-no-files-found: error
+      - run: python -m explainmed train artifacts/dataset --split-seed 2026 --output artifacts/baseline
+      - uses: actions/upload-artifact@v4
+        with:
+          name: explainmed-baseline
+          path: artifacts/baseline/
+          if-no-files-found: error

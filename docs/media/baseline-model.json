@@ -1,0 +1,32 @@
+{
+  "algorithm": "standardized_logistic_regression",
+  "coefficients": [
+    1.3004414563870497,
+    -1.0651642026862802,
+    0.4033346127390212,
+    0.4024827474330414
+  ],
+  "dataset_sha256": "03ad4a318088c3c4949f7037d4471e3de8fa633c55cd0458250d6ee6bad5df85",
+  "features": [
+    "signal_a",
+    "signal_b",
+    "signal_c",
+    "history_index"
+  ],
+  "intercept": -0.2273218695278019,
+  "mean": [
+    -0.04480089600000001,
+    -0.007272713333333331,
+    -0.04662250933333329,
+    -0.023404726666666646
+  ],
+  "scale": [
+    1.1529771869539351,
+    1.1648473807210202,
+    0.8139224499522143,
+    0.568690468928874
+  ],
+  "schema_version": 1,
+  "split_seed": 2026,
+  "synthetic_only": true
+}

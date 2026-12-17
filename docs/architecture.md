@@ -21,3 +21,13 @@ records only, and CI reruns both unit tests and a seeded export/verify.
 Future model training will exclude IDs, cohort and target from input
 features, separate training and test rows, and expose only synthetic
 research explanations.
+
+## Baseline model
+
+The training entry point verifies provenance, separates data with a
+stratified split, fits the scaler and classifier only on the training
+subset, and independently reproduces the classifier's test probabilities
+from exported coefficients. An always-constant prevalence comparator
+uses training target frequency; both models are measured on the same
+unseen test rows. The exporter writes the portable coefficient model,
+test predictions, metrics and an actual comparison plot.
