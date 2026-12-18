@@ -286,3 +286,24 @@ python scripts/research_report.py artifacts/research-registry/run-<run-id> --out
 [Watch the actual dashboard walkthrough (MP4)](docs/media/dashboard-walkthrough.mp4).
 The browser example uses 120 fictional rows; the measured research report
 uses a separate 1,000-row seeded simulation. Their scores are not comparable.
+
+## Patch 15 — Source release 1.0.0
+
+The audited source archive includes tracked source code, tests, setup
+files, documentation, the verified synthetic example, research reports
+and actual demo media. It excludes Git history, credentials, generated
+runs, caches and environment files. This milestone is a local educational
+research release, not clinical software or a production deployment.
+
+With Git, Python 3.12, the project dependencies, FFmpeg and FFprobe:
+
+```sh
+python scripts/release_source.py build --output artifacts/release
+python scripts/release_source.py verify artifacts/release/ExplainMed-1.0.0-source.zip
+```
+
+The build checks local Markdown links, fully decodes image/video media,
+and produces a deterministic ZIP with per-file SHA-256 plus a separate
+archive checksum. A successful [Audited source release workflow](https://github.com/mawaz-dev/ExplainMed/actions/workflows/release-source.yml)
+publishes the source archive, checksum and audit as Actions artifacts
+and tests the unpacked source. See [release guide](docs/release.md).

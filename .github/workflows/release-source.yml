@@ -1,0 +1,41 @@
+name: Audited source release
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+      - run: python scripts/release_source.py build --output artifacts/release
+      - run: |
+          cd artifacts/release
+          sha256sum -c ExplainMed-1.0.0-source.zip.sha256
+          python ../../scripts/release_source.py verify ExplainMed-1.0.0-source.zip
+          mkdir unpacked
+          python -m zipfile -e ExplainMed-1.0.0-source.zip unpacked
+          cd unpacked
+          python -m explainmed verify data/example
+          python -m pytest -q
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ExplainMed-1.0.0-source
+          path: |
+            artifacts/release/ExplainMed-1.0.0-source.zip
+            artifacts/release/ExplainMed-1.0.0-source.zip.sha256
+            artifacts/release/release-audit.json
+          if-no-files-found: error

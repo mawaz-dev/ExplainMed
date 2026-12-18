@@ -16,7 +16,7 @@
 - Patch 12: shared strict JSON parsing, typed schema versions, constrained request targets, and seeded property checks for explanation fidelity, split isolation, threshold monotonicity and malformed inputs.
 - Patch 13: non-root container, restricted loopback port publication, read-only runtime, health check, independent HTTP smoke test, and browser runner compatibility fix.
 - Patch 14: exact-replay-gated research report, cross-artifact reconciliation, machine-readable and readable measured results, and actual browser screenshots/video.
-- Next: final clean source release and documentation/media audit.
+- Patch 15: audited version 1.0.0 clean source archive, deterministic manifest/checksums, documentation-link and media decoding checks, tamper tests and unpacked-source CI.
 
 No patient data or clinical use. The fictional review flag is a
 stochastic research label, not a diagnosis.
