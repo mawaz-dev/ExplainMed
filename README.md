@@ -260,3 +260,29 @@ includes the committed fictional example; no mounts, uploads, databases
 or real data. Keep port publication restricted to loopback. Do not
 deploy this research prototype on public or shared networks.
 See [deployment and smoke test details](docs/deployment.md).
+
+## Patch 14 — Verified research report and real dashboard demo
+
+A deterministic report reconciles a registered experiment's split,
+held-out metrics, training-only comparison, fictional-cohort intervals,
+measurement-shift deltas, explanation and constrained model witness.
+It requires exact structured replay before presenting results; it is not
+a clinical validation study.
+
+```sh
+python -m explainmed register artifacts/train-data --registry artifacts/research-registry --record-id SYN-000010
+# Substitute the printed run directory:
+python scripts/research_report.py artifacts/research-registry/run-<run-id> --output artifacts/research-report
+```
+
+[Measured report](docs/media/research-report.md) ·
+[Machine-readable report](docs/media/research-report.json) ·
+[Report and capture methodology](docs/research-report.md).
+
+![Actual Chromium overview: verified fictional dataset and contributions](docs/media/dashboard-overview.jpg)
+
+![Actual Chromium threshold selection and reliability table](docs/media/dashboard-threshold.jpg)
+
+[Watch the actual dashboard walkthrough (MP4)](docs/media/dashboard-walkthrough.mp4).
+The browser example uses 120 fictional rows; the measured research report
+uses a separate 1,000-row seeded simulation. Their scores are not comparable.
