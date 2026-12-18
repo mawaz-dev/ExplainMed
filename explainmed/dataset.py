@@ -11,6 +11,8 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from explainmed.validation import strict_json
+
 FEATURES = ("signal_a", "signal_b", "signal_c", "history_index")
 HEADER = ("record_id", "cohort", *FEATURES, "review_flag")
 COHORTS = ("alpha", "beta")
@@ -155,7 +157,7 @@ def verify_dataset(directory: str | Path) -> dict:
     if metadata.stat().st_size > 16_384:
         raise ValueError("Dataset manifest too large")
     try:
-        info = json.loads(metadata.read_text(encoding="utf-8"))
+        info = strict_json(metadata.read_text(encoding="utf-8"))
         seed, rows = info["seed"], info["summary"]["rows"]
     except (KeyError, TypeError, ValueError) as exc:
         raise ValueError("Invalid dataset manifest") from exc
@@ -163,6 +165,6 @@ def verify_dataset(directory: str | Path) -> dict:
     generated = generate(seed, rows)
     data = encode(generated)
     expected = manifest(seed, generated, data)
-    if records != generated or (root/"records.csv").read_bytes() != data or info != expected:
+    if records != generated or (root/"records.csv").read_bytes() != data or json.dumps(info, sort_keys=True) != json.dumps(expected, sort_keys=True):
         raise ValueError("Dataset or manifest does not match seeded provenance")
     return expected

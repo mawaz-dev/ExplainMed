@@ -229,3 +229,17 @@ The script starts and stops its own local synthetic server. Use a fresh
 output directory; install the platform's Chromium dependencies if needed.
 The Dashboard browser walkthrough GitHub Actions job also runs this script
 and uploads its capture artifacts on successful runs.
+
+## Patch 12 — Robustness and validation
+
+```sh
+python -m unittest discover -s tests -p 'test_robustness.py'
+python -m unittest discover -s tests -p 'test_dashboard.py'
+```
+
+Seeded property checks exercise multiple independent fictional datasets,
+split isolation, additive fidelity, threshold monotonicity, and bin
+accounting. Adversarial tests reject duplicate JSON keys, non-finite
+constants, malformed requests and altered schema types. Since the
+registry fingerprints source, reproducible replay of earlier runs
+requires the original source revision (integrity checks remain separate).

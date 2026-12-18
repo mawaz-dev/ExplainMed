@@ -53,3 +53,11 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(self.request("/../dataset.json")[0], 404)
         self.assertEqual(self.request("/api/record/SYN-999999")[0], 404)
         self.assertEqual(self.request("/", {"Host": "example.com"})[0], 403)
+
+    def test_request_validation(self):
+        for path in ("/api/summary?x=1", "/%2e%2e/records.csv", "http://[invalid", "/" + "x" * 170):
+            with self.subTest(path=path):
+                self.assertEqual(self.request(path, {"Host": f"127.0.0.1:{self.server.server_port}"})[0], 400)
+        trained = next(i for i in range(1, 121)
+                       if f"SYN-{i:06d}" not in self.session.records)
+        self.assertEqual(self.request(f"/api/record/SYN-{trained:06d}")[0], 404)

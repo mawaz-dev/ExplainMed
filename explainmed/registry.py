@@ -12,6 +12,7 @@ import shutil
 import tempfile
 
 from explainmed.dataset import read_records, verify_dataset
+from explainmed.validation import strict_json
 from explainmed.model import export_baseline, load_model, split_indices
 from explainmed.explanation import export_explanation, audit_explanation
 from explainmed.calibration import export_calibration
@@ -164,13 +165,13 @@ def read_manifest(root):
     if path.is_symlink() or not path.is_file() or path.stat().st_size>128_000:
         raise ValueError("Invalid registry manifest file")
     try:
-        m=json.loads(path.read_text(encoding="utf-8"))
+        m=strict_json(path.read_text(encoding="utf-8"))
         spec=m["spec"]
         expected_keys={"schema_version","synthetic_only","dataset_sha256","dataset_seed",
                        "rows","split_seed","noise_seed","folds","record_id","runtime"}
         if (type(m) is not dict or set(m)!={"schema_version","run_id","spec","artifacts"}
-                or m["schema_version"]!=1 or type(spec) is not dict or set(spec)!=expected_keys
-                or spec["schema_version"]!=1 or spec["synthetic_only"] is not True
+                or type(m["schema_version"]) is not int or m["schema_version"]!=1 or type(spec) is not dict or set(spec)!=expected_keys
+                or type(spec["schema_version"]) is not int or spec["schema_version"]!=1 or spec["synthetic_only"] is not True
                 or type(spec["dataset_sha256"]) is not str
                 or not re.fullmatch(r"[0-9a-f]{64}",spec["dataset_sha256"])
                 or type(spec["dataset_seed"]) is not int or not -(2**31)<=spec["dataset_seed"]<2**31
