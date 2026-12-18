@@ -11,7 +11,8 @@
 - Patch 07: controlled paired measurement perturbations, frozen baseline, per-scenario metrics, score changes and flip rates.
 - Patch 08: closest feasible synthetic model witness in independent generator coordinates, immutable-coordinate constraints, infeasibility reporting, and score/delta visualization.
 - Patch 09: content-addressed registry of 22 synthetic experiment files, SHA-256 artifact inventory, staged publication, provenance and exact structured-data replay.
-- Next: local interactive research interface.
+- Patch 10: read-only loopback research dashboard with held-out record selection, provenance, exact model explanations and HTTP integration tests.
+- Next: interactive visualization and browser walkthrough.
 
 No patient data or clinical use. The fictional review flag is a
 stochastic research label, not a diagnosis.

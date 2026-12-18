@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ExplainMed — Synthetic research</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body><main><header><p class="eyebrow">EXPLAINMED / MODEL LAB</p><h1>Understand the model.</h1><p>Fictional dimensionless signals only. No patient data, diagnoses or medical recommendations.</p></header>
+<p id="status" role="status">Loading verified dataset…</p>
+<section><h2>Held-out evaluation</h2><div class="metrics" id="metrics"></div><p id="provenance"></p></section>
+<section><h2>Exact local explanation</h2><label for="record">Held-out fictional record</label><select id="record" disabled></select>
+<p id="record-summary"></p><table><thead><tr><th>Feature</th><th>Signal</th><th>Logit contribution</th></tr></thead><tbody id="terms"></tbody></table><p id="fidelity"></p></section>
+<footer>Model contributions describe arithmetic, not causal relationships.</footer></main></body></html>

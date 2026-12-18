@@ -64,8 +64,16 @@ def main(argv=None):
     vr = commands.add_parser("verify-run", help="Verify a registered experiment and optionally replay it")
     vr.add_argument("directory")
     vr.add_argument("--replay", action="store_true")
+    web = commands.add_parser("dashboard", help="Serve the loopback synthetic research dashboard")
+    web.add_argument("directory")
+    web.add_argument("--split-seed", type=int, default=2026)
+    web.add_argument("--port", type=int, default=8765)
     args = parser.parse_args(argv)
     try:
+        if args.command == "dashboard":
+            from explainmed.dashboard import serve
+            serve(args.directory, args.port, args.split_seed)
+            return 0
         if args.command == "generate":
             result = export_dataset(args.output, seed=args.seed, rows=args.rows)
         elif args.command == "inspect":
