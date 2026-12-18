@@ -211,3 +211,21 @@ the verified synthetic dataset, refits the training-only baseline, shows
 held-out metrics and lets you inspect exact contributions for any
 held-out fictional record. No uploads, real data, or external services.
 Stop the server with Ctrl+C.
+
+## Patch 11 — Interactive research visualization
+
+The dashboard now shows signed logit contributions, descriptive
+fixed-threshold confusion counts/rates, and reliability bins.
+Run the optional browser walkthrough to exercise record and threshold
+selection and save actual screenshots and a WebM recording:
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python scripts/dashboard_walkthrough.py --output artifacts/walkthrough
+```
+
+The script starts and stops its own local synthetic server. Use a fresh
+output directory; install the platform's Chromium dependencies if needed.
+The Dashboard browser walkthrough GitHub Actions job also runs this script
+and uploads its capture artifacts on successful runs.

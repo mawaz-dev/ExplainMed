@@ -35,6 +35,10 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(status, 200)
         summary = json.loads(body)
         self.assertTrue(summary["synthetic_only"])
+        self.assertEqual(len(summary["thresholds"]), 9)
+        self.assertEqual(sum(b["count"] for b in summary["reliability"]["bins"]), summary["test_rows"])
+        for row in summary["thresholds"]:
+            self.assertEqual(sum(row[k] for k in ("tp", "fp", "tn", "fn")), summary["test_rows"])
         self.assertEqual(len(summary["record_ids"]), summary["test_rows"])
         status, body, _ = self.request("/api/record/" + summary["record_ids"][0])
         report = json.loads(body)

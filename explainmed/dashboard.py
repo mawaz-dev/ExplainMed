@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
+from explainmed.calibration import THRESHOLDS, threshold_metrics, reliability
 from explainmed.dataset import generate, verify_dataset
 from explainmed.explanation import explain_record
 from explainmed.model import fit_baseline
@@ -24,6 +25,10 @@ class ResearchSession:
         self.summary = {k: report[k] for k in ("synthetic_only", "dataset_sha256", "split_seed",
                         "train_rows", "test_rows", "logistic", "prevalence_baseline")}
         self.summary["record_ids"] = list(self.records)
+        labels = [row["review_flag"] for row in self.predictions]
+        scores = [row["score"] for row in self.predictions]
+        self.summary["thresholds"] = [threshold_metrics(labels, scores, t) for t in THRESHOLDS]
+        self.summary["reliability"] = reliability(labels, scores)
 
     def explanation(self, record_id):
         if record_id not in self.records:

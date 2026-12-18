@@ -12,7 +12,8 @@
 - Patch 08: closest feasible synthetic model witness in independent generator coordinates, immutable-coordinate constraints, infeasibility reporting, and score/delta visualization.
 - Patch 09: content-addressed registry of 22 synthetic experiment files, SHA-256 artifact inventory, staged publication, provenance and exact structured-data replay.
 - Patch 10: read-only loopback research dashboard with held-out record selection, provenance, exact model explanations and HTTP integration tests.
-- Next: interactive visualization and browser walkthrough.
+- Patch 11: signed contribution visualization, fixed threshold explorer, reliability table and executable Chromium walkthrough with screenshot/video capture.
+- Next: adversarial and property-based validation.
 
 No patient data or clinical use. The fictional review flag is a
 stochastic research label, not a diagnosis.
