@@ -16,6 +16,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 
 from explainmed.dataset import FEATURES, Record, read_records, verify_dataset
+from explainmed.validation import strict_json
 
 MODEL_SCHEMA = 1
 
@@ -62,8 +63,8 @@ def load_model(path: str | Path) -> LinearModel:
     if file.stat().st_size > 16_384:
         raise ValueError("Model JSON exceeds size limit")
     try:
-        data = json.loads(file.read_text(encoding="utf-8"))
-        if (type(data) is not dict or data["schema_version"] != MODEL_SCHEMA
+        data = strict_json(file.read_text(encoding="utf-8"))
+        if (type(data) is not dict or type(data["schema_version"]) is not int or data["schema_version"] != MODEL_SCHEMA
                 or data["synthetic_only"] is not True
                 or data["algorithm"] != "standardized_logistic_regression"
                 or data["features"] != list(FEATURES)):

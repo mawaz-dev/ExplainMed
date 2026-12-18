@@ -13,7 +13,8 @@
 - Patch 09: content-addressed registry of 22 synthetic experiment files, SHA-256 artifact inventory, staged publication, provenance and exact structured-data replay.
 - Patch 10: read-only loopback research dashboard with held-out record selection, provenance, exact model explanations and HTTP integration tests.
 - Patch 11: signed contribution visualization, fixed threshold explorer, reliability table and executable Chromium walkthrough with screenshot/video capture.
-- Next: adversarial and property-based validation.
+- Patch 12: shared strict JSON parsing, typed schema versions, constrained request targets, and seeded property checks for explanation fidelity, split isolation, threshold monotonicity and malformed inputs.
+- Next: container deployment and smoke testing.
 
 No patient data or clinical use. The fictional review flag is a
 stochastic research label, not a diagnosis.

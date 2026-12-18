@@ -3,7 +3,6 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
 import re
-from urllib.parse import urlsplit
 
 from explainmed.calibration import THRESHOLDS, threshold_metrics, reliability
 from explainmed.dataset import generate, verify_dataset
@@ -53,17 +52,18 @@ def handler_for(session):
 
         def do_GET(self):
             port = self.server.server_port
-            if self.headers.get("Host") not in {f"127.0.0.1:{port}", f"localhost:{port}"}:
+            if self.headers.get_all("Host") not in ([f"127.0.0.1:{port}"], [f"localhost:{port}"]):
                 return self.json_response(403, {"error": "Loopback Host required"})
-            target = urlsplit(self.path)
-            if target.scheme or target.netloc or target.query or target.fragment:
+            target = self.path
+            if (len(target) > 160 or not target.startswith("/") or target.startswith("//")
+                    or not re.fullmatch(r"/[A-Za-z0-9/._-]*", target)):
                 return self.json_response(400, {"error": "Invalid request target"})
-            if target.path in STATIC:
-                filename, mime = STATIC[target.path]
+            if target in STATIC:
+                filename, mime = STATIC[target]
                 return self.respond(200, (ASSETS / filename).read_bytes(), mime)
-            if target.path == "/api/summary":
+            if target == "/api/summary":
                 return self.json_response(200, session.summary)
-            match = re.fullmatch(r"/api/record/(SYN-[0-9]{6})", target.path)
+            match = re.fullmatch(r"/api/record/(SYN-[0-9]{6})", target)
             if match:
                 try:
                     return self.json_response(200, session.explanation(match.group(1)))
