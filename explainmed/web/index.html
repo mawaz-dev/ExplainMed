@@ -5,5 +5,7 @@
 <p id="status" role="status">Loading verified dataset…</p>
 <section><h2>Held-out evaluation</h2><div class="metrics" id="metrics"></div><p id="provenance"></p></section>
 <section><h2>Exact local explanation</h2><label for="record">Held-out fictional record</label><select id="record" disabled></select>
-<p id="record-summary"></p><table><thead><tr><th>Feature</th><th>Signal</th><th>Logit contribution</th></tr></thead><tbody id="terms"></tbody></table><p id="fidelity"></p></section>
+<p id="record-summary"></p><div id="contributions" aria-label="Signed logit contribution chart"></div><table><thead><tr><th>Feature</th><th>Signal</th><th>Logit contribution</th></tr></thead><tbody id="terms"></tbody></table><p id="fidelity"></p></section>
+<section><h2>Fixed threshold explorer</h2><p>Descriptive comparison only; no threshold is selected using test labels.</p><label for="threshold">Threshold</label><select id="threshold" disabled></select><div id="threshold-metrics" class="metrics"></div><p id="confusion"></p></section>
+<section><h2>Reliability on held-out records</h2><p id="reliability"></p><table><thead><tr><th>Score bin</th><th>Count</th><th>Mean score</th><th>Observed flag rate</th></tr></thead><tbody id="bins"></tbody></table></section>
 <footer>Model contributions describe arithmetic, not causal relationships.</footer></main></body></html>
