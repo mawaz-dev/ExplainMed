@@ -243,3 +243,20 @@ accounting. Adversarial tests reject duplicate JSON keys, non-finite
 constants, malformed requests and altered schema types. Since the
 registry fingerprints source, reproducible replay of earlier runs
 requires the original source revision (integrity checks remain separate).
+
+## Patch 13 — Local Docker deployment
+
+With Docker Engine or Docker Desktop running, build and run the
+non-root, read-only synthetic dashboard:
+
+```sh
+docker build -t explainmed-local .
+docker run --rm --name explainmed --read-only --tmpfs /tmp --cap-drop=ALL --security-opt=no-new-privileges -p 127.0.0.1:8765:8765 explainmed-local
+```
+
+Open http://127.0.0.1:8765. In another terminal run
+`python scripts/dashboard_smoke.py --wait-seconds 40`. The image only
+includes the committed fictional example; no mounts, uploads, databases
+or real data. Keep port publication restricted to loopback. Do not
+deploy this research prototype on public or shared networks.
+See [deployment and smoke test details](docs/deployment.md).
