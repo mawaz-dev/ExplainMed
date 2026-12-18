@@ -199,3 +199,15 @@ file integrity and explanation fidelity; replay checks all structured
 outputs byte-for-byte under a matching source and runtime fingerprint.
 
 [Example manifest](docs/media/registry-manifest.json) · [Registry guide](docs/registry.md).
+
+## Patch 10 — Local research dashboard
+
+```sh
+python -m explainmed dashboard data/example
+```
+
+Open http://127.0.0.1:8765. The read-only loopback interface regenerates
+the verified synthetic dataset, refits the training-only baseline, shows
+held-out metrics and lets you inspect exact contributions for any
+held-out fictional record. No uploads, real data, or external services.
+Stop the server with Ctrl+C.

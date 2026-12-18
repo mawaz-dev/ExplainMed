@@ -1,0 +1,51 @@
+"use strict";
+const byId = id => document.getElementById(id);
+const text = (id, value) => { byId(id).textContent = value; };
+const number = n => n == null ? "Undefined" : n.toFixed(4);
+async function get(path) {
+  const response = await fetch(path);
+  if (!response.ok) throw Error("Request failed (" + response.status + ")");
+  return response.json();
+}
+let request = 0;
+async function showRecord() {
+  const current = ++request;
+  text("status", "Loading explanation…");
+  try {
+    const data = await get("/api/record/" + encodeURIComponent(byId("record").value));
+    if (current !== request) return;
+    text("record-summary", data.record_id + " · cohort " + data.cohort +
+      " · model score " + number(data.model_score) + " · fictional flag " + data.review_flag);
+    byId("terms").replaceChildren(...data.terms.map(term => {
+      const row = document.createElement("tr");
+      for (const value of [term.feature, number(term.value), number(term.logit_contribution)]) {
+        const cell = document.createElement("td"); cell.textContent = value; row.append(cell);
+      }
+      return row;
+    }));
+    text("fidelity", "Reference score: " + number(data.reference_score) +
+      " · reconstructed score: " + number(data.reconstructed_score) +
+      " · absolute error: " + data.score_absolute_error.toExponential(2));
+    text("status", "Verified synthetic dataset · held-out model explanation");
+  } catch (error) {
+    if (current !== request) return;
+    byId("terms").replaceChildren(); text("record-summary", ""); text("fidelity", "");
+    text("status", error.message);
+  }
+}
+async function start() {
+  try {
+    const data = await get("/api/summary");
+    for (const [label, value] of [["Training rows", data.train_rows], ["Held-out rows", data.test_rows],
+      ["Logistic ROC AUC", number(data.logistic.roc_auc)], ["Baseline ROC AUC", number(data.prevalence_baseline.roc_auc)]]) {
+      const box = document.createElement("div"); box.className = "metric";
+      const strong = document.createElement("strong"); strong.textContent = value;
+      box.append(strong, document.createTextNode(label)); byId("metrics").append(box);
+    }
+    text("provenance", "Split seed " + data.split_seed + " · SHA-256 " + data.dataset_sha256);
+    for (const id of data.record_ids) byId("record").append(new Option(id, id));
+    byId("record").disabled = false; byId("record").addEventListener("change", showRecord);
+    await showRecord();
+  } catch (error) { text("status", error.message); }
+}
+start();
