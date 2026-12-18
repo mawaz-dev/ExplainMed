@@ -14,7 +14,8 @@
 - Patch 10: read-only loopback research dashboard with held-out record selection, provenance, exact model explanations and HTTP integration tests.
 - Patch 11: signed contribution visualization, fixed threshold explorer, reliability table and executable Chromium walkthrough with screenshot/video capture.
 - Patch 12: shared strict JSON parsing, typed schema versions, constrained request targets, and seeded property checks for explanation fidelity, split isolation, threshold monotonicity and malformed inputs.
-- Next: container deployment and smoke testing.
+- Patch 13: non-root container, restricted loopback port publication, read-only runtime, health check, independent HTTP smoke test, and browser runner compatibility fix.
+- Next: controlled research report and reproducibility evidence.
 
 No patient data or clinical use. The fictional review flag is a
 stochastic research label, not a diagnosis.

@@ -10,7 +10,7 @@ import sys
 import time
 from urllib.request import urlopen
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 
 def main():
@@ -42,20 +42,25 @@ def main():
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.goto(url)
-            page.wait_for_function("document.querySelector('#status').textContent.includes('Verified synthetic dataset')")
+            expect(page.locator("#status")).to_contain_text("Verified synthetic dataset")
             assert page.locator("#terms tr").count() == 4
             assert page.locator("#contributions progress").count() == 4
             page.screenshot(path=out/"overview.jpg", type="jpeg", quality=65)
-            before = page.locator("#record-summary").inner_text()
-            page.select_option("#record", index=1)
-            page.wait_for_function("(before) => document.querySelector('#record-summary').textContent !== before", arg=before)
+            page.wait_for_timeout(1800)  # readable pause in the recorded walkthrough
+            chosen = page.select_option("#record", index=1)[0]
+            expect(page.locator("#record-summary")).to_contain_text(chosen)
+            page.wait_for_timeout(1800)
             page.select_option("#threshold", value="0.8")
             assert page.locator("#bins tr").count() == 10
             assert "TP" in page.locator("#confusion").inner_text()
             page.locator("#threshold").scroll_into_view_if_needed()
             page.screenshot(path=out/"threshold.jpg", type="jpeg", quality=65)
             assert not errors, errors
+            page.wait_for_timeout(1800)
+            video = page.video
             context.close()
+            video.save_as(out / "walkthrough.webm")
+            video.delete()
             browser.close()
     finally:
         process.terminate()

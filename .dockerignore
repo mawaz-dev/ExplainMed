@@ -1,0 +1,13 @@
+*
+!Dockerfile
+!requirements.txt
+!explainmed/
+!explainmed/**
+!data/
+!data/example/
+!data/example/**
+!scripts/
+!scripts/container_dashboard.py
+!scripts/dashboard_smoke.py
+**/__pycache__/
+**/*.pyc

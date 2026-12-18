@@ -1,0 +1,25 @@
+name: Local container smoke
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t explainmed-local .
+      - run: |
+          docker run -d --name explainmed-smoke --read-only --tmpfs /tmp \
+            --cap-drop=ALL --security-opt=no-new-privileges \
+            -p 127.0.0.1:8765:8765 explainmed-local
+          python3 scripts/dashboard_smoke.py --wait-seconds 40
+          test "$(docker exec explainmed-smoke id -u)" = 10001
+          docker exec explainmed-smoke python -m explainmed verify data/example
+      - if: always()
+        run: |
+          docker logs explainmed-smoke || true
+          docker rm -f explainmed-smoke || true
