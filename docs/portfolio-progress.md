@@ -15,7 +15,8 @@
 - Patch 11: signed contribution visualization, fixed threshold explorer, reliability table and executable Chromium walkthrough with screenshot/video capture.
 - Patch 12: shared strict JSON parsing, typed schema versions, constrained request targets, and seeded property checks for explanation fidelity, split isolation, threshold monotonicity and malformed inputs.
 - Patch 13: non-root container, restricted loopback port publication, read-only runtime, health check, independent HTTP smoke test, and browser runner compatibility fix.
-- Next: controlled research report and reproducibility evidence.
+- Patch 14: exact-replay-gated research report, cross-artifact reconciliation, machine-readable and readable measured results, and actual browser screenshots/video.
+- Next: final clean source release and documentation/media audit.
 
 No patient data or clinical use. The fictional review flag is a
 stochastic research label, not a diagnosis.
